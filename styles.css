@@ -1,0 +1,547 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+}
+
+/* 允许输入框文本选择 */
+#worryInput {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+}
+
+/* 天空背景 */
+.sky-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 50%, #FFE4E1 100%);
+    z-index: -2;
+}
+
+/* 云朵动画 */
+.clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    opacity: 0.6;
+    animation: float 20s infinite linear;
+}
+
+.cloud:before,
+.cloud:after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+}
+
+.cloud1 {
+    width: 100px;
+    height: 40px;
+    top: 20%;
+    left: -100px;
+    animation-duration: 25s;
+}
+
+.cloud1:before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 10px;
+}
+
+.cloud1:after {
+    width: 60px;
+    height: 40px;
+    top: -15px;
+    right: 10px;
+}
+
+.cloud2 {
+    width: 80px;
+    height: 30px;
+    top: 60%;
+    left: -80px;
+    animation-duration: 30s;
+    animation-delay: -10s;
+}
+
+.cloud2:before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 5px;
+}
+
+.cloud2:after {
+    width: 50px;
+    height: 30px;
+    top: -10px;
+    right: 5px;
+}
+
+.cloud3 {
+    width: 120px;
+    height: 50px;
+    top: 40%;
+    left: -120px;
+    animation-duration: 35s;
+    animation-delay: -20s;
+}
+
+.cloud3:before {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 15px;
+}
+
+.cloud3:after {
+    width: 70px;
+    height: 50px;
+    top: -20px;
+    right: 15px;
+}
+
+@keyframes float {
+    0% { transform: translateX(-200px); }
+    100% { transform: translateX(calc(100vw + 200px)); }
+}
+
+/* 主容器 */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1;
+}
+
+/* 标题 */
+.title {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.title h1 {
+    font-size: 2.5rem;
+    color: #4A90E2;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    font-weight: 300;
+}
+
+.title p {
+    font-size: 1.1rem;
+    color: #666;
+    opacity: 0.8;
+}
+
+/* 纸张容器 */
+.paper-container {
+    position: relative;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.paper-input-wrapper {
+    position: relative;
+    perspective: 1000px;
+    width: 300px;
+    height: 200px;
+}
+
+/* 纸张输入框 */
+#worryInput {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    border: none;
+    background: #fff;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    resize: none;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+
+#worryInput:focus {
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.paper-shadow {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 1;
+}
+
+/* 纸张收缩动画 */
+.paper-input-wrapper.shrinking {
+    animation: shrinkPaper 1.5s forwards;
+}
+
+@keyframes shrinkPaper {
+    0% {
+        transform: scale(1);
+        border-radius: 8px;
+    }
+    50% {
+        transform: scale(0.8) rotate(90deg);
+        border-radius: 50%;
+    }
+    100% {
+        transform: scale(0) rotate(180deg);
+        border-radius: 50%;
+    }
+}
+
+/* 纸团 */
+.paper-ball {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #f0f0f0;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 10;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+}
+
+.paper-ball.flying {
+    animation: flyPaper 1s forwards;
+}
+
+@keyframes flyPaper {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        transform: translate(0, 0) scale(0.5);
+        left: 50%;
+        top: 75%;
+    }
+}
+
+/* 按钮容器 */
+.button-container {
+    margin-bottom: 40px;
+    text-align: center;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* 扔进垃圾桶按钮 */
+.throw-button {
+    position: relative;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+}
+
+.throw-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 107, 107, 0.5);
+}
+
+.throw-button:active {
+    transform: translateY(1px);
+}
+
+.throw-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.button-text {
+    position: relative;
+    z-index: 2;
+}
+
+.button-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.throw-button:hover .button-glow {
+    opacity: 1;
+}
+
+/* 垃圾桶容器 */
+.trash-container {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fadeIn 1s ease-out 0.9s both;
+}
+
+/* 垃圾桶 */
+.trash-bin {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    transform-origin: center bottom;
+}
+
+.trash-lid {
+    position: absolute;
+    width: 100px;
+    height: 15px;
+    background: #666;
+    border-radius: 3px;
+    top: -15px;
+    left: -10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.trash-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #888;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.trash-pattern {
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    background: #777;
+    top: 15px;
+}
+
+.trash-pattern::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 10px;
+    background: #666;
+    top: 20px;
+    left: 10px;
+    border-radius: 2px;
+}
+
+.trash-pattern::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 10px;
+    background: #666;
+    top: 40px;
+    left: 20px;
+    border-radius: 2px;
+}
+
+.trash-glow {
+    position: absolute;
+    width: 150%;
+    height: 20px;
+    background: rgba(255, 100, 100, 0.3);
+    bottom: -10px;
+    left: -25%;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: 0;
+}
+
+/* 垃圾桶震动动画 */
+.trash-bin.shaking {
+    animation: shakeTrash 0.5s ease-in-out;
+}
+
+@keyframes shakeTrash {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* 垃圾桶爆炸动画 */
+.trash-bin.exploding {
+    animation: explodeTrash 0.5s forwards;
+}
+
+@keyframes explodeTrash {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* 烟花画布 */
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+}
+
+/* 结束信息 */
+.ending-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.ending-message.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.ending-message h2 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.ending-message p {
+    color: #ddd;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.restart-button {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #4A90E2, #63B3ED);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+}
+
+/* 动画 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title h1 {
+        font-size: 2rem;
+    }
+    
+    .title p {
+        font-size: 1rem;
+    }
+    
+    .paper-input-wrapper {
+        width: 250px;
+        height: 150px;
+    }
+    
+    #worryInput {
+        font-size: 0.9rem;
+        padding: 15px;
+    }
+    
+    .throw-button {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}

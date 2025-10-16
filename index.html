@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>烦恼消除器 - 让烦恼烟消云散</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="sky-background">
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="title">
+                <h1>烦恼消除器</h1>
+                <p>写下你的烦恼，让它们烟消云散</p>
+            </div>
+            
+            <div class="paper-container">
+                <div class="paper-input-wrapper" id="paperWrapper">
+                    <textarea 
+                        id="worryInput" 
+                        placeholder="在这里写下你的烦恼..."
+                        rows="6"
+                        tabindex="1"
+                        autofocus
+                        style="position: relative; z-index: 1000;"
+                    ></textarea>
+                    <div class="paper-shadow"></div>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button id="throwButton" class="throw-button">
+                    <span class="button-text">丢进垃圾箱</span>
+                    <div class="button-glow"></div>
+                </button>
+                <br><br>
+                <button id="testButton" class="throw-button" style="background: #4A90E2;">
+                    <span class="button-text">测试动画</span>
+                </button>
+            </div>
+            
+            <div class="trash-container">
+                <div class="trash-bin" id="trashBin">
+                    <div class="trash-lid"></div>
+                    <div class="trash-body">
+                        <div class="trash-pattern"></div>
+                    </div>
+                    <div class="trash-glow"></div>
+                </div>
+            </div>
+            
+            <div class="paper-ball" id="paperBall"></div>
+            
+            <canvas id="fireworksCanvas"></canvas>
+            
+            <div class="ending-message" id="endingMessage">
+                <h2>烦恼已消散</h2>
+                <p>愿你的心情如烟花般绚烂</p>
+                <button id="restartButton" class="restart-button">重新开始</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 确保DOM加载完成后初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            // 动态加载script.js
+            var script = document.createElement('script');
+            script.src = 'script.js';
+            script.onload = function() {
+                try {
+                    new WorryEliminator();
+                } catch (e) {
+                    console.error('Failed to initialize WorryEliminator:', e);
+                }
+            };
+            script.onerror = function() {
+                console.error('Failed to load script.js');
+            };
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>
